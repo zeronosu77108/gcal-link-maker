@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Googleカレンダーリンク作成</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19 3h-1V1h-2v2H8V1H6v2H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+      </svg>
+    </div>
+    <h1>カレンダーリンク作成</h1>
+    <p>Googleカレンダーに予定を追加するURLを生成します</p>
+  </header>
+
+  <!-- Card 1: 基本情報 -->
+  <div class="card">
+    <p class="section-label">基本情報</p>
+
+    <div class="field">
+      <label class="field-label" for="f-title">タイトル<span class="req"> *</span></label>
+      <input type="text" id="f-title" class="input" placeholder="例: 週次ミーティング">
+    </div>
+
+    <!-- All-day toggle -->
+    <div class="toggle-row">
+      <label class="toggle-row-label" for="f-allday">終日イベント</label>
+      <label class="toggle">
+        <input type="checkbox" id="f-allday">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="field">
+      <label class="field-label">開始日時<span class="req"> *</span></label>
+      <div class="datetime-group" id="start-dt-group">
+        <input type="date" id="f-start-date" class="input">
+        <input type="time" id="f-start-time" class="input" value="10:00">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">終了日時<span class="req"> *</span></label>
+      <div class="datetime-group" id="end-dt-group">
+        <input type="date" id="f-end-date" class="input">
+        <input type="time" id="f-end-time" class="input" value="11:00">
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2: 詳細情報 -->
+  <div class="card">
+    <p class="section-label">詳細情報</p>
+
+    <div class="field">
+      <label class="field-label" for="f-location">場所</label>
+      <input type="text" id="f-location" class="input" placeholder="例: 会議室A、https://zoom.us/j/xxx">
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="f-desc">説明</label>
+      <textarea id="f-desc" class="input" placeholder="アジェンダや参考リンクなど"></textarea>
+    </div>
+  </div>
+
+  <!-- Card 3: 参加者 & タイムゾーン -->
+  <div class="card">
+    <p class="section-label">参加者 &amp; タイムゾーン</p>
+
+    <div class="field">
+      <label class="field-label">参加者のメールアドレス</label>
+      <div id="attendees-list"></div>
+      <button type="button" class="btn-add-row" id="btn-add-attendee">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        参加者を追加
+      </button>
+    </div>
+
+    <hr class="divider">
+
+    <div class="field">
+      <label class="field-label" for="f-tz">タイムゾーン</label>
+      <select id="f-tz" class="input"></select>
+    </div>
+  </div>
+
+  <!-- Output -->
+  <div class="output-card">
+    <div class="output-eyebrow">
+      <div class="output-dot"></div>
+      <span class="output-eyebrow-text">生成されたURL</span>
+    </div>
+
+    <textarea id="url-output" readonly
+      placeholder="タイトルと日時を入力するとURLが生成されます"></textarea>
+
+    <div id="validation-container"></div>
+
+    <div class="action-buttons">
+      <button class="btn btn-secondary" id="btn-copy" disabled>
+        <svg viewBox="0 0 24 24">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        URLをコピー
+      </button>
+      <button class="btn btn-primary" id="btn-open" disabled>
+        <svg viewBox="0 0 24 24">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+        カレンダーで開く
+      </button>
+    </div>
+
+    <div id="copy-feedback" class="hidden"></div>
+  </div>
+
+</div><!-- /container -->
+
+<script src="script.js"></script>
+</body>
+</html>
